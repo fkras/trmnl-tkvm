@@ -1,6 +1,6 @@
 <style>
   .layout.takvimi-layout,
-  .layout.takvimi-layout > .takvimi-screen,
+  .takvimi-screen,
   .takvimi-screen * {
     box-sizing: border-box;
     min-width: 0;
@@ -11,912 +11,464 @@
     height: 100%;
     max-width: none;
     max-height: none;
-    min-height: 0;
     margin: 0;
     padding: 0;
     display: block;
-    align-self: stretch;
-    justify-self: stretch;
     overflow: hidden;
   }
 
   .takvimi-screen {
     width: 100%;
     height: 100%;
-    inline-size: 100%;
-    block-size: 100%;
-    min-height: 0;
-    overflow: hidden;
     display: grid;
-    grid-template-rows: 48% 23% minmax(0, 1fr);
-    gap: 10px;
-    padding: 12px;
+    grid-template-columns: minmax(0, 1fr) 31%;
+    padding: 14px 18px;
     background: #fff;
     color: #000;
     font-family: Arial, Helvetica, sans-serif;
-    border-radius: 8px;
+    overflow: hidden;
   }
 
-  .takvimi-main {
+  .takvimi-screen p {
+    margin: 0;
+  }
+
+  .takvimi-screen svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tk-main {
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
-    gap: 8px;
-    overflow: hidden;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    padding-right: 18px;
   }
 
-  .takvimi-panel {
+  .tk-side {
     min-height: 0;
-    padding: 10px;
-    border: 3px solid #000;
-    border-radius: 8px;
-    background: #fafafa;
-    box-shadow: 4px 4px 0 #777;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-left: 18px;
+    border-left: 2px solid #000;
     overflow: hidden;
   }
 
-  .takvimi-downloads-panel,
-  .takvimi-media-panel,
-  .takvimi-prayer-times-panel {
+  .tk-muted {
+    color: #333;
+  }
+
+  /* Current weather */
+  .tk-now {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 18px;
+    padding-bottom: 12px;
+  }
+
+  .tk-now-main {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 
-  .takvimi-label {
-    margin: 0 0 6px;
-    color: #444;
+  .tk-now-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tk-now-icon {
+    width: 118px;
+    height: 118px;
+  }
+
+  .tk-now-temp {
+    font-size: 116px;
+    line-height: 0.95;
+    font-weight: 700;
+    letter-spacing: -4px;
+  }
+
+  .tk-now-condition {
+    margin-top: 8px;
+    font-size: 24px;
+  }
+
+  .tk-now-today {
+    margin-top: 6px;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .tk-now-meta {
+    margin-top: 4px;
     font-size: 14px;
-    line-height: 1;
-    font-weight: 800;
-    text-transform: uppercase;
+    text-align: center;
   }
 
-  .takvimi-panel-head {
+  .tk-now-stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 6px;
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .tk-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tk-stat-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Hourly forecast (list) */
+  .tk-hours {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .tk-hour {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28px 52px 44px;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    border-bottom: 1px solid #000;
+  }
+
+  .tk-hour:last-child {
+    border-bottom: 0;
+  }
+
+  .tk-hour-time {
+    font-size: 18px;
+  }
+
+  .tk-hour-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .tk-hour-temp {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .tk-rain {
+    font-size: 15px;
+    text-align: right;
+  }
+
+  /* Upcoming days (row) */
+  .tk-days {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 10px 0;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    text-align: center;
+  }
+
+  .tk-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tk-day-name {
+    font-size: 18px;
+    text-transform: capitalize;
+  }
+
+  .tk-day-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tk-day-temp {
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .tk-day-temp span {
+    font-weight: 400;
+  }
+
+  /* Prayer times */
+  .tk-prayers {
+    min-height: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-top: 10px;
+  }
+
+  .tk-section-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
     margin-bottom: 6px;
   }
 
-  .takvimi-panel-head .takvimi-label {
-    margin: 0;
+  .tk-section-title {
+    font-size: 19px;
+    font-weight: 700;
   }
 
-  .takvimi-panel-meta {
-    color: #444;
-    font-size: 11px;
-    line-height: 1;
-    font-weight: 800;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .takvimi-download-speeds {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
-    margin-bottom: 6px;
-  }
-
-  .takvimi-speed {
-    padding: 5px 6px;
-    border: 2px solid #444;
-    border-radius: 5px;
-    background: #fff;
-  }
-
-  .takvimi-speed span,
-  .takvimi-speed strong {
-    display: block;
-  }
-
-  .takvimi-speed span {
-    color: #444;
-    font-size: 10px;
-    line-height: 1;
-    font-weight: 900;
-    text-transform: uppercase;
-  }
-
-  .takvimi-speed strong {
-    margin-top: 2px;
+  .tk-section-meta {
     overflow: hidden;
-    font-size: 16px;
-    line-height: 1;
-    font-weight: 900;
+    font-size: 15px;
     white-space: nowrap;
     text-overflow: ellipsis;
   }
 
-  .takvimi-feed-list {
+  .tk-prayer-grid {
     min-height: 0;
     display: grid;
-    gap: 5px;
-    overflow: hidden;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 6px 14px;
   }
 
-  .takvimi-feed-item {
-    min-height: 0;
-    padding: 5px 6px;
-    border: 2px solid #444;
-    border-radius: 5px;
-    background: #fff;
-    overflow: hidden;
-  }
-
-  .takvimi-feed-title {
-    margin: 0;
-    overflow: hidden;
-    color: #000;
-    font-size: 13px;
-    line-height: 1.05;
-    font-weight: 900;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .takvimi-feed-subtitle,
-  .takvimi-feed-extra {
-    display: block;
-    overflow: hidden;
-    color: #444;
-    font-size: 10px;
-    line-height: 1.1;
-    font-weight: 800;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .takvimi-feed-subtitle {
-    margin-top: 2px;
-  }
-
-  .takvimi-feed-extra {
-    margin-top: 3px;
-    text-transform: uppercase;
-  }
-
-  .takvimi-empty {
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex: 1;
-    padding: 10px;
-    border: 2px dashed #777;
-    border-radius: 6px;
-    color: #444;
-    font-size: 13px;
-    line-height: 1.1;
-    font-weight: 800;
-    text-align: center;
-  }
-
-  .takvimi-prayer-times-list {
-    min-height: 0;
-    display: grid;
-    grid-template-rows: repeat(6, minmax(0, 1fr));
-    gap: 4px;
-    overflow: hidden;
-  }
-
-  .takvimi-prayer-time-row {
-    min-height: 0;
-    display: grid;
-    grid-template-columns: 24px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 7px;
-    border: 1px solid #444;
-    border-radius: 5px;
-    background: #fff;
-    overflow: hidden;
-  }
-
-  .takvimi-prayer-time-row.is-next {
-    border: 3px solid #000;
-    background: #eee;
-  }
-
-  .takvimi-prayer-icon,
-  .takvimi-current-weather-icon,
-  .takvimi-forecast-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #000;
-    width: 100%;
-  }
-
-  .takvimi-prayer-icon svg {
-    display: block;
-    width: 20px;
-    height: 20px;
-    stroke-width: 2.3;
-  }
-
-  .takvimi-prayer-time-name {
-    overflow: hidden;
-    color: #444;
-    font-size: 14px;
-    line-height: 1;
-    font-weight: 900;
-    text-transform: uppercase;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-
-  .takvimi-prayer-time-value {
-    color: #000;
-    font-size: 36px;
-    line-height: 0.9;
-    font-weight: 900;
-    white-space: nowrap;
-    letter-spacing: 3px;
-  }
-
-  .takvimi-weather-today {
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 0.42fr) minmax(0, 1.5fr);
-    gap: 8px;
-  }
-
-  .takvimi-weather-days-panel {
-    min-height: 0;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 6px;
-  }
-
-  .takvimi-weather-now {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    overflow: hidden;
-    padding-left: 30px;
-  }
-  .takvimi-current-weather-icon {
-    display: inline-block;
-  }
-  .takvimi-current-weather-icon svg {
-    display: block;
-    width: 46px;
-    height: 46px;
-    stroke-width: 2.1;
-  }
-
-  .takvimi-temp {
-    white-space: nowrap;
-    display: inline-block;
-    margin-right: 30px;
-    font-size: 36px;
-    line-height: 1;
-    font-weight: 900;
-  }
-
-  .takvimi-condition {
-    overflow: hidden;
-    color: #444;
-    font-size: 13px;
-    line-height: 1.05;
-    font-weight: 800;
-  }
-
-  .takvimi-forecast {
-    min-height: 0;
-    display: grid;
-    gap: 5px;
-  }
-
-  .takvimi-forecast--today {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .takvimi-forecast--days {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .takvimi-forecast-group {
-    min-height: 0;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    gap: 4px;
-    overflow: hidden;
-  }
-
-  .takvimi-forecast-title {
-    margin: 0;
-    color: #444;
-    font-size: 10px;
-    line-height: 1;
-    font-weight: 900;
-    text-transform: uppercase;
-  }
-
-  .takvimi-forecast-item {
-    min-height: 0;
+  .tk-prayer {
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 2px;
-    padding: 4px 3px;
-    border: 2px solid #444;
     border-radius: 6px;
-    background: #fff;
-    box-shadow: 2px 2px 0 #aaa;
-    text-align: center;
+  }
+
+  .tk-prayer.is-next {
+    background: #000;
+    color: #fff;
+  }
+
+  .tk-prayer-name {
+    font-size: 18px;
+  }
+
+  .tk-prayer-time {
+    font-size: 50px;
+    line-height: 1.05;
+    font-weight: 700;
+  }
+
+  /* Sidebar: Deluge + Plex */
+  .tk-block {
+    min-height: 0;
     overflow: hidden;
   }
 
-  .takvimi-forecast-item span,
-  .takvimi-forecast-item strong {
-    display: block;
+  .tk-block + .tk-block {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px solid #000;
   }
 
-  .takvimi-forecast-item span {
-    color: #444;
-    font-size: 14px;
-    line-height: 1;
-    font-weight: 800;
-  }
-
-  .takvimi-forecast-item strong {
-    font-size: 17px;
-    line-height: 1;
-    font-weight: 900;
-    font-size: 36px;
-  }
-
-  .takvimi-forecast-item em {
-    display: none;
-  }
-
-  .takvimi-forecast-icon {
-    margin-top: 3px;
+  .tk-speeds {
     display: flex;
-    text-align: center;
-    align-items: center;
-    justify-content: center;
+    gap: 18px;
+    margin-bottom: 4px;
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
   }
 
-  .takvimi-forecast-icon svg {
-    display: inline-block;
-    width: 30px;
-    height: 30px;
-    margin: -4px 0 -18px;
-    stroke-width: 2.2;
+  .tk-item {
+    padding: 7px 0;
+    border-bottom: 1px solid #000;
   }
-  .celsius-sign {
-    font-style: normal;
-    margin-left: -8px;
+
+  .tk-item:last-child {
+    border-bottom: 0;
+  }
+
+  .tk-item-title {
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .tk-item-sub {
+    margin-top: 2px;
+    overflow: hidden;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .tk-progress {
+    height: 6px;
+    margin-top: 5px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .tk-progress span {
+    display: block;
+    height: 100%;
+    background: #000;
+  }
+
+  .tk-empty {
+    padding-top: 8px;
+    font-size: 15px;
   }
 </style>
+
+{% capture i_sun %}<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>{% endcapture %}
+{% capture i_partly %}<svg viewBox="0 0 24 24"><path d="M12 2v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="M20 12h2"></path><path d="m19.07 4.93-1.41 1.41"></path><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>{% endcapture %}
+{% capture i_rain %}<svg viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M16 14v6"></path><path d="M8 14v6"></path><path d="M12 16v6"></path></svg>{% endcapture %}
+{% capture i_snow %}<svg viewBox="0 0 24 24"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M8 15h.01"></path><path d="M8 19h.01"></path><path d="M12 17h.01"></path><path d="M12 21h.01"></path><path d="M16 15h.01"></path><path d="M16 19h.01"></path></svg>{% endcapture %}
+{% capture i_thunder %}<svg viewBox="0 0 24 24"><path d="M4 14a7 7 0 1 1 13.5-2h.5a4 4 0 0 1 0 8h-2"></path><path d="m13 12-3 5h4l-3 5"></path></svg>{% endcapture %}
+{% capture i_cloud %}<svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>{% endcapture %}
+
 <div class="layout takvimi-layout">
   <div class="takvimi-screen">
-    <section class="takvimi-main">
-      <article class="takvimi-panel takvimi-downloads-panel">
-        <div class="takvimi-panel-head">
-          <p class="takvimi-label">Deluge</p>
-          <span class="takvimi-panel-meta">
+    <div class="tk-main">
+      <section class="tk-now">
+        <div class="tk-now-main">
+          <div class="tk-now-top">
+            <span class="tk-now-icon" aria-hidden="true">
+              {% assign ic = weather.icon %}
+              {% if ic == "sun" %}{{ i_sun }}{% elsif ic == "partly-cloudy" %}{{ i_partly }}{% elsif ic == "rain" or ic == "drizzle" %}{{ i_rain }}{% elsif ic == "snow" %}{{ i_snow }}{% elsif ic == "thunder" %}{{ i_thunder }}{% else %}{{ i_cloud }}{% endif %}
+            </span>
+            <strong class="tk-now-temp">
+              {% if weather.temperature_c == nil %}--{% else %}{{ weather.temperature_c }}{% endif %}°
+            </strong>
+          </div>
+          <p class="tk-now-condition">{{ weather.condition }}</p>
+          {% if weather.today %}
+          <p class="tk-now-today">
+            Sot {{ weather.today.max_c }}° / {{ weather.today.min_c }}° · Shi {{ weather.today.rain }}%
+          </p>
+          {% endif %}
+          {% if weather.feels_like_c != nil %}
+          <div class="tk-now-stats">
+            <span class="tk-stat"><span class="tk-stat-icon" aria-label="Ndihet si"><svg viewBox="0 0 24 24"><path d="M7 14.54V4a2 2 0 0 1 4 0v10.54a4 4 0 1 1-4 0Z"></path><circle cx="9" cy="18" r="1"></circle><path d="M15 4h4"></path><path d="M15 7h3"></path><path d="M15 10h4"></path><path d="M15 13h3"></path></svg></span>{{ weather.feels_like_c }}°</span>
+            <span class="tk-stat"><span class="tk-stat-icon" aria-label="Lagështia"><svg viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg></span>{{ weather.humidity }}%</span>
+            <span class="tk-stat"><span class="tk-stat-icon" aria-label="Era"><svg viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"></path><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"></path><path d="M9.8 4.4A2 2 0 1 1 11 8H2"></path></svg></span>{{ weather.wind_kmh }} km/h</span>
+          </div>
+          {% endif %}
+          <p class="tk-now-meta tk-muted">{{ city }} · {{ gregorian_date }}</p>
+        </div>
+
+        <div class="tk-hours">
+          {% for item in weather.forecast limit:6 %}
+          <div class="tk-hour">
+            <span class="tk-hour-time">{{ item.time }}</span>
+            <span class="tk-hour-icon" aria-hidden="true">
+              {% assign ic = item.icon %}
+              {% if ic == "sun" %}{{ i_sun }}{% elsif ic == "partly-cloudy" %}{{ i_partly }}{% elsif ic == "rain" or ic == "drizzle" %}{{ i_rain }}{% elsif ic == "snow" %}{{ i_snow }}{% elsif ic == "thunder" %}{{ i_thunder }}{% else %}{{ i_cloud }}{% endif %}
+            </span>
+            <strong class="tk-hour-temp">{{ item.temperature_c }}°</strong>
+            <span class="tk-rain tk-muted">{{ item.rain }}%</span>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="tk-days">
+        {% for item in weather.upcoming_days limit:4 %}
+        <div class="tk-day">
+          <span class="tk-day-name">{{ item.day }}</span>
+          <span class="tk-day-icon" aria-hidden="true">
+            {% assign ic = item.icon %}
+            {% if ic == "sun" %}{{ i_sun }}{% elsif ic == "partly-cloudy" %}{{ i_partly }}{% elsif ic == "rain" or ic == "drizzle" %}{{ i_rain }}{% elsif ic == "snow" %}{{ i_snow }}{% elsif ic == "thunder" %}{{ i_thunder }}{% else %}{{ i_cloud }}{% endif %}
+          </span>
+          <strong class="tk-day-temp">{{ item.temperature_c }}° <span>/ {{ item.min_c }}°</span></strong>
+          <span class="tk-rain tk-muted">Shi {{ item.rain }}%</span>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section class="tk-prayers">
+        <div class="tk-section-head">
+          <p class="tk-section-title">Kohët e namazit</p>
+          <span class="tk-section-meta tk-muted">{{ hijri_date }}</span>
+        </div>
+        <div class="tk-prayer-grid">
+          {% for prayer in prayers limit:6 %}
+          <div class="tk-prayer {% if prayer.is_next %}is-next{% endif %}">
+            <span class="tk-prayer-name">{{ prayer.name }}</span>
+            <strong class="tk-prayer-time">{{ prayer.time }}</strong>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <aside class="tk-side">
+      <section class="tk-block">
+        <div class="tk-section-head">
+          <p class="tk-section-title">Deluge</p>
+          <span class="tk-section-meta tk-muted">
             {{ downloads.active_count }} / {{ downloads.total_count }} aktive
           </span>
         </div>
-        <div class="takvimi-download-speeds">
-          <div class="takvimi-speed">
-            <span>Poshtë</span>
-            <strong> {{ downloads.down_speed }} </strong>
-          </div>
-          <div class="takvimi-speed">
-            <span>Lart</span>
-            <strong> {{ downloads.up_speed }} </strong>
-          </div>
+        <div class="tk-speeds">
+          <span>↓ {{ downloads.down_speed }}</span>
+          <span>↑ {{ downloads.up_speed }}</span>
         </div>
         {% if downloads.items.size > 0 %}
-        <div class="takvimi-feed-list">
-          {% for item in downloads.items limit:2 %}
-          <div class="takvimi-feed-item">
-            <p class="takvimi-feed-title">{{ item.name }}</p>
-            <span class="takvimi-feed-subtitle">
-              {{ item.state }} · {{ item.progress }} %
-            </span>
-            <span class="takvimi-feed-extra">
-              {% if item.eta == blank %} {{ item.down_speed }} {% else %} {{
-              item.down_speed }} · {{ item.eta }} {% endif %}
-            </span>
-          </div>
-          {% endfor %}
-        </div>
-        {% else %}
-        <div class="takvimi-empty">
-          {% if downloads.is_configured %} Asnjë shkarkim aktiv {% else %}
-          Deluge nuk është konfiguruar {% endif %}
-        </div>
-        {% endif %}
-      </article>
-      <article class="takvimi-panel takvimi-media-panel">
-        <div class="takvimi-panel-head">
-          <p class="takvimi-label">Plex</p>
-          <span class="takvimi-panel-meta">
-            {% if media.status == "stale" %} cache {% else %} {{ media.status }}
-            {% endif %}
-          </span>
-        </div>
-        {% if media.items.size > 0 %}
-        <div class="takvimi-feed-list">
-          {% for item in media.items limit:3 %}
-          <div class="takvimi-feed-item">
-            <p class="takvimi-feed-title">{{ item.title }}</p>
-            <span class="takvimi-feed-subtitle">
-              {% if item.subtitle == blank %} {{ item.type }} {% else %} {{
-              item.subtitle }} {% endif %}
-            </span>
-            <span class="takvimi-feed-extra"> {{ item.added_at }} </span>
-          </div>
-          {% endfor %}
-        </div>
-        {% else %}
-        <div class="takvimi-empty">
-          {% if media.is_configured %} Nuk ka media të reja {% else %} Plex nuk
-          është konfiguruar {% endif %}
-        </div>
-        {% endif %}
-      </article>
-      <article class="takvimi-panel takvimi-prayer-times-panel">
-        <div class="takvimi-panel-head">
-          <p class="takvimi-label">Kohët e namazit</p>
-        </div>
-        <div class="takvimi-prayer-times-list">
-          {% for prayer in prayers limit:6 %}
-          <div
-            class="takvimi-prayer-time-row {% if prayer.is_next %}is-next{% endif %}"
-          >
-            <span class="takvimi-prayer-icon" aria-hidden="true">
-              {% if prayer.key == "imsaku" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
-                ></path>
-              </svg>
-              {% elsif prayer.key == "lindja" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 2v8"></path>
-                <path d="m4.93 10.93 1.41 1.41"></path>
-                <path d="M2 18h2"></path>
-                <path d="M20 18h2"></path>
-                <path d="m19.07 10.93-1.41 1.41"></path>
-                <path d="M22 22H2"></path>
-                <path d="m8 6 4-4 4 4"></path>
-                <path d="M16 18a4 4 0 0 0-8 0"></path>
-              </svg>
-              {% elsif prayer.key == "dreka" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2"></path>
-                <path d="M12 20v2"></path>
-                <path d="m4.93 4.93 1.41 1.41"></path>
-                <path d="m17.66 17.66 1.41 1.41"></path>
-                <path d="M2 12h2"></path>
-                <path d="M20 12h2"></path>
-                <path d="m6.34 17.66-1.41 1.41"></path>
-                <path d="m19.07 4.93-1.41 1.41"></path>
-              </svg>
-              {% elsif prayer.key == "ikindia" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 2v2"></path>
-                <path d="m4.93 4.93 1.41 1.41"></path>
-                <path d="M20 12h2"></path>
-                <path d="m19.07 4.93-1.41 1.41"></path>
-                <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path>
-                <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
-              </svg>
-              {% elsif prayer.key == "akshami" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 10V2"></path>
-                <path d="m4.93 10.93 1.41 1.41"></path>
-                <path d="M2 18h2"></path>
-                <path d="M20 18h2"></path>
-                <path d="m19.07 10.93-1.41 1.41"></path>
-                <path d="M22 22H2"></path>
-                <path d="m16 6-4 4-4-4"></path>
-                <path d="M16 18a4 4 0 0 0-8 0"></path>
-              </svg>
-              {% else %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
-                ></path>
-              </svg>
-              {% endif %}
-            </span>
-            <span class="takvimi-prayer-time-name"> {{ prayer.name }} </span>
-            <strong class="takvimi-prayer-time-value">
-              {{ prayer.time }}
-            </strong>
-          </div>
-          {% endfor %}
-        </div>
-      </article>
-    </section>
-    <section class="takvimi-panel takvimi-weather-today">
-      <div class="takvimi-weather-now">
-        <strong class="takvimi-temp">
-          {% if weather.temperature_c == nil %} -- {% else %} {{
-          weather.temperature_c }} {% endif %}
-
-          <i class="celsius-sign">°C</i>
-        </strong>
-        <span class="takvimi-current-weather-icon" aria-hidden="true">
-          {% if weather.icon == "sun" %}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2"></path>
-            <path d="M12 20v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path>
-            <path d="m17.66 17.66 1.41 1.41"></path>
-            <path d="M2 12h2"></path>
-            <path d="M20 12h2"></path>
-            <path d="m6.34 17.66-1.41 1.41"></path>
-            <path d="m19.07 4.93-1.41 1.41"></path>
-          </svg>
-          {% elsif weather.icon == "partly-cloudy" %}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 2v2"></path>
-            <path d="m4.93 4.93 1.41 1.41"></path>
-            <path d="M20 12h2"></path>
-            <path d="m19.07 4.93-1.41 1.41"></path>
-            <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path>
-            <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
-          </svg>
-          {% elsif weather.icon == "rain" or weather.icon == "drizzle" %}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
-            ></path>
-            <path d="M16 14v6"></path>
-            <path d="M8 14v6"></path>
-            <path d="M12 16v6"></path>
-          </svg>
-          {% elsif weather.icon == "snow" %}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
-            ></path>
-            <path d="M8 15h.01"></path>
-            <path d="M8 19h.01"></path>
-            <path d="M12 17h.01"></path>
-            <path d="M12 21h.01"></path>
-            <path d="M16 15h.01"></path>
-            <path d="M16 19h.01"></path>
-          </svg>
-          {% elsif weather.icon == "thunder" %}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M4 14a7 7 0 1 1 13.5-2h.5a4 4 0 0 1 0 8h-2"></path>
-            <path d="m13 12-3 5h4l-3 5"></path>
-          </svg>
-          {% else %}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.8A7 7 0 1 0 4 16.9"></path>
-            <path d="M5 19h13"></path>
-          </svg>
-          {% endif %}
-        </span>
-      </div>
-      <div class="takvimi-forecast-group">
-        <p class="takvimi-forecast-title">Sot</p>
-        <div class="takvimi-forecast takvimi-forecast--today">
-          {% for item in weather.forecast limit:6 %}
-          <div class="takvimi-forecast-item">
-            <span> {{ item.time }} </span>
-            <strong>
-              {% if item.temperature_c == nil %} -- {% else %} {{
-              item.temperature_c }} {% endif %}
-              <i class="celsius-sign">°</i>
-            </strong>
-            <span class="takvimi-forecast-icon" aria-hidden="true">
-              {% if item.icon == "sun" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <circle cx="12" cy="12" r="4"></circle>
-                <path d="M12 2v2"></path>
-                <path d="M12 20v2"></path>
-                <path d="m4.93 4.93 1.41 1.41"></path>
-                <path d="m17.66 17.66 1.41 1.41"></path>
-                <path d="M2 12h2"></path>
-                <path d="M20 12h2"></path>
-                <path d="m6.34 17.66-1.41 1.41"></path>
-                <path d="m19.07 4.93-1.41 1.41"></path>
-              </svg>
-              {% elsif item.icon == "partly-cloudy" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M12 2v2"></path>
-                <path d="m4.93 4.93 1.41 1.41"></path>
-                <path d="M20 12h2"></path>
-                <path d="m19.07 4.93-1.41 1.41"></path>
-                <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path>
-                <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
-              </svg>
-              {% elsif item.icon == "rain" or item.icon == "drizzle" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
-                ></path>
-                <path d="M16 14v6"></path>
-                <path d="M8 14v6"></path>
-                <path d="M12 16v6"></path>
-              </svg>
-              {% elsif item.icon == "snow" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
-                ></path>
-                <path d="M8 15h.01"></path>
-                <path d="M8 19h.01"></path>
-                <path d="M12 17h.01"></path>
-                <path d="M12 21h.01"></path>
-                <path d="M16 15h.01"></path>
-                <path d="M16 19h.01"></path>
-              </svg>
-              {% elsif item.icon == "thunder" %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M4 14a7 7 0 1 1 13.5-2h.5a4 4 0 0 1 0 8h-2"></path>
-                <path d="m13 12-3 5h4l-3 5"></path>
-              </svg>
-              {% else %}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.8A7 7 0 1 0 4 16.9"
-                ></path>
-                <path d="M5 19h13"></path>
-              </svg>
-              {% endif %}
-            </span>
-            <em> {{ item.condition }} </em>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-    <section class="takvimi-panel takvimi-weather-days-panel">
-      <p class="takvimi-label">Ditët në vijim</p>
-      <div class="takvimi-forecast takvimi-forecast--days">
-        {% for item in weather.upcoming_days limit:4 %}
-        <div class="takvimi-forecast-item">
-          <span> {{ item.day }} </span>
-          <strong>
-            {% if item.temperature_c == nil %} -- {% else %} {{
-            item.temperature_c }} {% endif %}
-
-            <i class="celsius-sign">°</i>
-          </strong>
-          <span class="takvimi-forecast-icon" aria-hidden="true">
-            {% if item.icon == "sun" %}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2"></path>
-              <path d="M12 20v2"></path>
-              <path d="m4.93 4.93 1.41 1.41"></path>
-              <path d="m17.66 17.66 1.41 1.41"></path>
-              <path d="M2 12h2"></path>
-              <path d="M20 12h2"></path>
-              <path d="m6.34 17.66-1.41 1.41"></path>
-              <path d="m19.07 4.93-1.41 1.41"></path>
-            </svg>
-            {% elsif item.icon == "partly-cloudy" %}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M12 2v2"></path>
-              <path d="m4.93 4.93 1.41 1.41"></path>
-              <path d="M20 12h2"></path>
-              <path d="m19.07 4.93-1.41 1.41"></path>
-              <path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"></path>
-              <path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path>
-            </svg>
-            {% elsif item.icon == "rain" or item.icon == "drizzle" %}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
-              ></path>
-              <path d="M16 14v6"></path>
-              <path d="M8 14v6"></path>
-              <path d="M12 16v6"></path>
-            </svg>
-            {% elsif item.icon == "snow" %}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"
-              ></path>
-              <path d="M8 15h.01"></path>
-              <path d="M8 19h.01"></path>
-              <path d="M12 17h.01"></path>
-              <path d="M12 21h.01"></path>
-              <path d="M16 15h.01"></path>
-              <path d="M16 19h.01"></path>
-            </svg>
-            {% elsif item.icon == "thunder" %}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 14a7 7 0 1 1 13.5-2h.5a4 4 0 0 1 0 8h-2"></path>
-              <path d="m13 12-3 5h4l-3 5"></path>
-            </svg>
-            {% else %}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M17.5 19a4.5 4.5 0 0 0 0-9h-1.8A7 7 0 1 0 4 16.9"></path>
-              <path d="M5 19h13"></path>
-            </svg>
-            {% endif %}
-          </span>
-          <em> {{ item.condition }} </em>
+        {% for item in downloads.items limit:3 %}
+        <div class="tk-item">
+          <p class="tk-item-title">{{ item.name }}</p>
+          <p class="tk-item-sub tk-muted">
+            {{ item.progress }}% · {{ item.down_speed }}{% if item.eta != blank %} · {{ item.eta }}{% endif %}
+          </p>
+          <div class="tk-progress"><span style="width: {{ item.progress }}%"></span></div>
         </div>
         {% endfor %}
-      </div>
-    </section>
+        {% else %}
+        <p class="tk-empty tk-muted">
+          {% if downloads.is_configured %}Asnjë shkarkim aktiv{% else %}Deluge nuk është konfiguruar{% endif %}
+        </p>
+        {% endif %}
+      </section>
+
+      <section class="tk-block">
+        <div class="tk-section-head">
+          <p class="tk-section-title">Plex</p>
+          {% if media.status == "stale" %}<span class="tk-section-meta tk-muted">cache</span>{% endif %}
+        </div>
+        {% if media.items.size > 0 %}
+        {% for item in media.items limit:4 %}
+        <div class="tk-item">
+          <p class="tk-item-title">
+            {% if item.subtitle == blank %}{{ item.title }}{% else %}{{ item.subtitle }}{% endif %}
+          </p>
+          <p class="tk-item-sub tk-muted">
+            {% if item.subtitle == blank %}{{ item.type }}{% else %}{{ item.title }}{% endif %} · {{ item.added_at }}
+          </p>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="tk-empty tk-muted">
+          {% if media.is_configured %}Nuk ka media të reja{% else %}Plex nuk është konfiguruar{% endif %}
+        </p>
+        {% endif %}
+      </section>
+    </aside>
   </div>
 </div>

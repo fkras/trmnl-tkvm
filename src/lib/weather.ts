@@ -29,10 +29,19 @@ type WeatherCachePayload = {
     weatherCode: number;
     weatherLabel: string;
     weatherIcon: string;
+    feelsLikeC: number;
+    humidity: number;
+    windKmh: number;
+  };
+  today: {
+    maxC: number;
+    minC: number;
+    precipitationProbability: number;
   };
   todaySegments: Array<{
     timeLabel: string;
     temperatureC: number;
+    precipitationProbability: number;
     weatherCode: number;
     weatherLabel: string;
     weatherIcon: string;
@@ -41,6 +50,8 @@ type WeatherCachePayload = {
     date: string;
     dayLabel: string;
     temperatureC: number;
+    minC: number;
+    precipitationProbability: number;
     weatherCode: number;
     weatherLabel: string;
     weatherIcon: string;
@@ -114,6 +125,8 @@ function isValidWeatherPayload(input: unknown): input is WeatherCachePayload {
       data.location &&
       typeof data.location.name === "string" &&
       typeof data.current?.temperatureC === "number" &&
+      typeof data.current?.feelsLikeC === "number" &&
+      typeof data.today?.maxC === "number" &&
       Array.isArray(data.todaySegments) &&
       Array.isArray(data.upcomingDays),
   );
@@ -207,9 +220,10 @@ async function fetchOpenMeteoWeather(): Promise<WeatherCachePayload> {
     latitude: [WEATHER_LOCATION.latitude],
     longitude: [WEATHER_LOCATION.longitude],
     timezone: "auto",
-    current: "temperature_2m,weather_code",
-    hourly: "temperature_2m,weather_code",
-    daily: "weather_code,temperature_2m_max",
+    // Variable order matters: values are read back by index below.
+    current: "temperature_2m,weather_code,apparent_temperature,relative_humidity_2m,wind_speed_10m",
+    hourly: "temperature_2m,weather_code,precipitation_probability",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
     forecast_days: 8,
   };
 
@@ -235,6 +249,7 @@ async function fetchOpenMeteoWeather(): Promise<WeatherCachePayload> {
 
   const hourlyTemperature = Array.from(hourly.variables(0)?.valuesArray() ?? []);
   const hourlyCode = Array.from(hourly.variables(1)?.valuesArray() ?? []);
+  const hourlyPrecipitation = Array.from(hourly.variables(2)?.valuesArray() ?? []);
 
   const hourlyIndexByKey = new Map<string, number>();
   hourlyTimes.forEach((date, index) => {
@@ -253,6 +268,7 @@ async function fetchOpenMeteoWeather(): Promise<WeatherCachePayload> {
     return {
       timeLabel: formatHourLabel(target),
       temperatureC: round1(hourlyTemperature[index] ?? 0),
+      precipitationProbability: Math.round(hourlyPrecipitation[index] ?? 0),
       weatherCode,
       weatherLabel: weatherMeta.label,
       weatherIcon: weatherMeta.icon,
@@ -264,6 +280,8 @@ async function fetchOpenMeteoWeather(): Promise<WeatherCachePayload> {
   );
   const dailyCode = Array.from(daily.variables(0)?.valuesArray() ?? []);
   const dailyTemperature = Array.from(daily.variables(1)?.valuesArray() ?? []);
+  const dailyMinTemperature = Array.from(daily.variables(2)?.valuesArray() ?? []);
+  const dailyPrecipitation = Array.from(daily.variables(3)?.valuesArray() ?? []);
 
   const upcomingDays = dailyTimes.slice(1, 8).map((value, index) => {
     const weatherCode = Math.round(dailyCode[index + 1] ?? 3);
@@ -273,6 +291,8 @@ async function fetchOpenMeteoWeather(): Promise<WeatherCachePayload> {
       date: toIsoDate(value),
       dayLabel: new Intl.DateTimeFormat("sq-AL", { weekday: "short" }).format(value),
       temperatureC: round1(dailyTemperature[index + 1] ?? 0),
+      minC: round1(dailyMinTemperature[index + 1] ?? 0),
+      precipitationProbability: Math.round(dailyPrecipitation[index + 1] ?? 0),
       weatherCode,
       weatherLabel: weatherMeta.label,
       weatherIcon: weatherMeta.icon,
@@ -295,6 +315,14 @@ async function fetchOpenMeteoWeather(): Promise<WeatherCachePayload> {
       weatherCode: currentCode,
       weatherLabel: currentMeta.label,
       weatherIcon: currentMeta.icon,
+      feelsLikeC: round1(current.variables(2)?.value() ?? 0),
+      humidity: Math.round(current.variables(3)?.value() ?? 0),
+      windKmh: Math.round(current.variables(4)?.value() ?? 0),
+    },
+    today: {
+      maxC: round1(dailyTemperature[0] ?? 0),
+      minC: round1(dailyMinTemperature[0] ?? 0),
+      precipitationProbability: Math.round(dailyPrecipitation[0] ?? 0),
     },
     todaySegments,
     upcomingDays,

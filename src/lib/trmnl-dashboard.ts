@@ -14,6 +14,7 @@ export type TrmnlPrayerItem = {
 export type TrmnlWeatherForecastItem = {
   time: string;
   temperature_c: number;
+  rain: number;
   condition: string;
   icon: string;
 };
@@ -21,6 +22,8 @@ export type TrmnlWeatherForecastItem = {
 export type TrmnlWeatherDayItem = {
   day: string;
   temperature_c: number;
+  min_c: number;
+  rain: number;
   condition: string;
   icon: string;
 };
@@ -43,6 +46,10 @@ export type TrmnlDashboardData = {
   weather: {
     location: string;
     temperature_c: number | null;
+    feels_like_c: number | null;
+    humidity: number | null;
+    wind_kmh: number | null;
+    today: { max_c: number; min_c: number; rain: number } | null;
     condition: string;
     icon: string;
     updated_time: string;
@@ -117,6 +124,16 @@ export async function getTrmnlDashboardData(now = new Date()): Promise<TrmnlDash
     weather: {
       location: weather?.location.name ?? "Gjilan, Kosovo",
       temperature_c: currentWeather ? Math.round(currentWeather.temperatureC) : null,
+      feels_like_c: currentWeather ? Math.round(currentWeather.feelsLikeC) : null,
+      humidity: currentWeather?.humidity ?? null,
+      wind_kmh: currentWeather?.windKmh ?? null,
+      today: weather
+        ? {
+            max_c: Math.round(weather.today.maxC),
+            min_c: Math.round(weather.today.minC),
+            rain: weather.today.precipitationProbability,
+          }
+        : null,
       condition: currentWeather ? toAlbanianWeatherLabel(currentWeather.weatherLabel) : "I padisponueshëm",
       icon: currentWeather?.weatherIcon ?? "cloud",
       updated_time: weather?.updatedAt ? formatTime(new Date(weather.updatedAt)) : "",
@@ -124,6 +141,7 @@ export async function getTrmnlDashboardData(now = new Date()): Promise<TrmnlDash
         weather?.todaySegments.slice(0, 6).map((segment) => ({
           time: segment.timeLabel,
           temperature_c: Math.round(segment.temperatureC),
+          rain: segment.precipitationProbability,
           condition: toAlbanianWeatherLabel(segment.weatherLabel),
           icon: segment.weatherIcon,
         })) ?? [],
@@ -131,6 +149,8 @@ export async function getTrmnlDashboardData(now = new Date()): Promise<TrmnlDash
         weather?.upcomingDays.slice(0, 4).map((day) => ({
           day: day.dayLabel,
           temperature_c: Math.round(day.temperatureC),
+          min_c: Math.round(day.minC),
+          rain: day.precipitationProbability,
           condition: toAlbanianWeatherLabel(day.weatherLabel),
           icon: day.weatherIcon,
         })) ?? [],
